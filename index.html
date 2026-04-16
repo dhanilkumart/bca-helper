@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Helper Study Reviewer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      
+
+      <main class="workspace">
+        <section class="panel">
+          <div class="panel__header">
+            <p class="eyebrow">Input</p>
+            <h2>Paste Or Upload HTML</h2>
+            <p>
+              You can paste the raw markup from files like <code>file1.html</code> and
+              <code>file2.html</code>, or choose a local HTML file to load it into the editor.
+            </p>
+          </div>
+
+          <label class="file-picker" for="html-file-input">
+            <input id="html-file-input" type="file" accept=".html,text/html">
+            <span>Choose HTML file</span>
+          </label>
+
+          <textarea
+            id="html-input"
+            spellcheck="false"
+            placeholder="Paste the full quiz HTML here..."
+          ></textarea>
+
+          <div class="button-row">
+            <button id="extract-button" class="button button--primary" type="button">
+              Extract Questions
+            </button>
+            <button id="copy-json-button" class="button button--secondary" type="button" disabled>
+              Copy JSON
+            </button>
+            <button
+              id="download-json-button"
+              class="button button--secondary"
+              type="button"
+              disabled
+            >
+              Download JSON
+            </button>
+            <button id="clear-button" class="button button--ghost" type="button">
+              Clear
+            </button>
+          </div>
+
+         
+        </section>
+
+        <section class="panel panel--output">
+          <div class="panel__header">
+            <p class="eyebrow">Output</p>
+            <h2>Study Sheet</h2>
+            <p id="status-text">
+              Paste quiz HTML and extract it to see the English-only questions here.
+            </p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-card__label">Questions</span>
+              <strong id="question-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Options</span>
+              <strong id="option-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Selection type</span>
+              <strong id="selection-summary">None yet</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Marked</span>
+              <strong id="marked-count">0</strong>
+            </article>
+          </div>
+
+          <section class="json-panel">
+            <div class="section-title section-title--with-action">
+              <div>
+                <h3>JSON Preview</h3>
+                <p>Useful if you want to save the extracted study data.</p>
+              </div>
+              <div class="section-title__actions">
+                <button
+                  id="copy-json-preview-button"
+                  class="button button--secondary button--small"
+                  type="button"
+                  disabled
+                >
+                  Copy JSON
+                </button>
+              </div>
+            </div>
+            <pre id="json-output">[]</pre>
+          </section>
+
+          <section class="ai-panel">
+            <div class="section-title">
+              <h3>Ask AI</h3>
+              <p>
+                Send the JSON inside <code>#json-output</code> to OpenAI and show the suggested answers below.
+              </p>
+            </div>
+
+            <div class="ai-controls">
+              <label class="field" for="openai-api-key">
+                <span class="field__label">OpenAI API key</span>
+                <input
+                  id="openai-api-key"
+                  class="field__input"
+                  type="password"
+                  placeholder="sk-..."
+                  autocomplete="off"
+                >
+              </label>
+
+              <label class="field" for="openai-model">
+                <span class="field__label">Model</span>
+                <input
+                  id="openai-model"
+                  class="field__input"
+                  type="text"
+                  value="gpt-5.4-mini"
+                  autocomplete="off"
+                >
+              </label>
+            </div>
+
+            <div class="button-row button-row--compact">
+              <button id="ask-ai-button" class="button button--primary" type="button" disabled>
+                Ask AI
+              </button>
+              <button id="copy-ai-button" class="button button--secondary" type="button" disabled>
+                Copy AI Answers
+              </button>
+              <button id="clear-ai-button" class="button button--ghost" type="button" disabled>
+                Clear AI Answers
+              </button>
+            </div>
+
+            <p id="ai-status-text" class="assistant-note">
+              Extract questions first, paste your API key, then run Ask AI.
+            </p>
+            <p class="assistant-note assistant-note--muted">
+              This page does not save your key. Use this client-side setup only for personal or local study use.
+            </p>
+
+            <div id="ai-answers-list" class="ai-answers-list">
+              <article class="empty-state">
+                <h4>No AI answers yet</h4>
+                <p>Once you run Ask AI, the question list with answers will appear here.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
